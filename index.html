@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>OKAWARI お申し込み</title>
+<style>
+:root { --ji: #f5f6f8; --men: #fff; --sumi: #1f2a33; --sumi2: #525d67; --sen: #e3e7ea; --waku: #b9c2ca; --ao: #12666f; --aka: #a82f2a; --aka-ji: #fbeceb; --ki: #7a4a00; --ki-ji: #fbf0da; --kage: 0 1px 3px rgba(20,30,40,.05), 0 8px 24px rgba(20,30,40,.06) }
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+body { margin: 0; background: var(--ji); color: var(--sumi); font: 16px/1.7 -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; overflow-wrap: anywhere; line-break: strict }
+main { max-width: 34rem; margin: 0 auto; padding: 16px 16px calc(48px + env(safe-area-inset-bottom)) }
+.logo { display: block; height: 28px; width: auto; margin: 0 0 12px }
+h1 { font-size: 22px; line-height: 1.45; margin: 4px 0 12px; font-weight: 600 }
+h2 { font-size: 18px; line-height: 1.5; margin: 0 0 8px; font-weight: 600 }
+h3 { font-size: 16px; margin: 16px 0 6px; font-weight: 600 }
+p { margin: 0 0 12px }
+ul { margin: 0 0 12px; padding-left: 1.3em }
+a { color: var(--ao) }
+[hidden] { display: none !important }
+.dan { display: flex; gap: 16px; list-style: none; margin: 0 0 12px; padding: 0; color: var(--sumi2) }
+.dan [aria-current] { color: var(--sumi); font-weight: 700 }
+.men { background: var(--men); border-radius: 12px; box-shadow: var(--kage); padding: 16px; margin: 0 0 16px }
+.men > :last-child { margin-bottom: 0 }
+.usui { color: var(--sumi2) }
+.mise { font-weight: 600; color: var(--sumi2); margin: 0 0 4px }
+.botan { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin: 0 0 12px; padding: 10px 20px; border: 0; border-radius: 999px; font: inherit; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+.botan:active { filter: brightness(.93) }
+.botan:disabled { opacity: .45; cursor: default }
+.shu { background: var(--sumi); color: #fff }
+.futsuu { background: var(--men); color: var(--sumi); box-shadow: inset 0 0 0 1px var(--waku) }
+.moji { background: none; color: var(--ao); text-decoration: underline; text-underline-offset: 3px; min-height: 48px; width: auto; padding: 0; margin: 0 }
+.ran { margin: 0 0 20px; scroll-margin-top: 16px }
+.ran > label:not(.erabi), .ran > legend, .toi { display: block; font-weight: 600; margin: 0 0 6px; padding: 0 }
+fieldset { border: 0; margin: 0 0 20px; padding: 0; min-width: 0 }
+input[type=text], input[type=email], input[type=tel], textarea, select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--waku); border-radius: 8px; background: #fff; color: var(--sumi); font: inherit; -webkit-appearance: none; appearance: none }
+textarea { min-height: 7em; resize: vertical; line-height: 1.6 }
+select { padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23525d67' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center }
+:focus-visible { outline: 3px solid var(--ao); outline-offset: 2px }
+.erabi { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; margin: 0 0 8px; border: 1px solid var(--waku); border-radius: 10px; background: #fff; cursor: pointer; line-height: 1.5 }
+.erabi:has(input:checked) { border-color: var(--sumi); box-shadow: inset 0 0 0 1px var(--sumi); background: #eef1f3 }
+.erabi input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--sumi) }
+.shirase { padding: 12px 14px; border-radius: 10px; background: var(--ki-ji); color: var(--ki); font-weight: 600; margin: 0 0 12px }
+.shirase.aka { background: var(--aka-ji); color: var(--aka) }
+.shirase ul { margin: 4px 0 0 }
+.ayamari { color: var(--aka); font-weight: 600; margin: 6px 0 0 }
+.mazui input, .mazui textarea, .mazui select, .mazui .erabi, .erabi.mazui { border-color: var(--aka) }
+.erabi.mazui { background: var(--aka-ji); color: var(--aka) }
+dl { margin: 0 }
+dt { color: var(--sumi2); margin: 8px 0 0 }
+dd { margin: 0; white-space: pre-wrap }
+.hyou { border-top: 1px solid var(--sen); padding: 12px 0 }
+.hyou:first-of-type { border-top: 0; padding-top: 0 }
+.hyou { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline }
+.hyou:last-child { padding-bottom: 0 }
+.hyou h3 { margin: 0 }
+.hyou p { margin: 0 }
+.kin { font-size: 19px; font-weight: 700; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums }
+.kin small { font-size: 14px; font-weight: 400; margin-left: 3px }
+.hyou .komi { text-align: right; white-space: nowrap; font-size: 14px }
+.hyou .itsu { font-size: 15px }
+main { word-break: auto-phrase }
+.bun, dd, input, textarea { word-break: normal }
+.ooki { border: 2px solid var(--sumi); font-size: 17px }
+.erabi.ooki { font-weight: 600 }
+.bun { white-space: pre-wrap }
+summary { min-height: 48px; display: flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: underline; color: var(--ao) }
+summary::before { content: '＋' }
+details[open] > summary::before { content: '－' }
+.ue-gyou { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+.ue-gyou h2 { margin: 0 }
+.yuubin { display: flex; gap: 8px }
+.yuubin input { flex: 1; min-width: 0 }
+.yuubin .botan { width: auto; flex: none; margin: 0; min-height: 48px }
+.naka { text-align: center }
+</style>
+</head>
+<body>
+<main>
+<svg class="logo" role="img" aria-label="OKAWARI" viewBox="0 312 1536 400"><circle cx="190" cy="514.5" r="108.5" fill="#151515"/><circle cx="190" cy="514.5" r="71" fill="#e23b22"/><g fill="none" stroke="#151515" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M348 425V603M467 425L348 535M376 509L466 603"/><path d="M727 425L789.500 603L851 447L911.500 603L975 425"/><path d="M1248 603V425H1315A49.500 49.500 0 0 1 1315 524H1248M1310 524L1372 603M1438 425V603"/></g><path fill="#151515" d="M643.07 432.77L711.07 556.77A40 40 0 0 1 676 616H633.5V557H582.5V616H540A40 40 0 0 1 504.93 556.77L572.93 432.77A40 40 0 0 1 643.07 432.77Z"/><path fill="#151515" d="M1132.07 432.77L1200.07 556.77A40 40 0 0 1 1165 616H1122.5V557H1071.5V616H1029A40 40 0 0 1 993.93 556.77L1061.93 432.77A40 40 0 0 1 1132.07 432.77Z"/></svg>
+<div id="view"></div>
+</main>
+<script>
+(function () {
+'use strict';
+
+/* ===== 設定値 ===== */
+const LIFF_ID = '';
+const API_URL = '';
+const ADD_FRIEND_URL = 'https://line.me/R/ti/p/@699ispyp';
+
+/* ===== 定数 ===== */
+const SDK_URL = 'https://static.line-scdn.net/liff/edge/2/sdk.js';
+const IS_LOCAL = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+const view = document.getElementById('view');
+const S = { k: '', st: null, liff: null, tameshi: null, refs: {}, wraps: {}, boxes: [], panes: {}, step: 1, anchor: '', sending: false, done: false };
+
+/* ===== 小さな道具（値は必ず textContent で入れる） ===== */
+function el(tag, attrs) {
+  const e = document.createElement(tag);
+  Object.keys(attrs || {}).forEach(function (k) {
+    const v = attrs[k];
+    if (v === false || v == null) return;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  });
+  for (let i = 2; i < arguments.length; i++) {
+    [].concat(arguments[i]).forEach(function (kid) {
+      if (kid == null || kid === false) return;
+      e.append(kid);
+    });
+  }
+  return e;
+}
+function show() { view.replaceChildren.apply(view, [].slice.call(arguments)); window.scrollTo(0, 0); }
+function showMsg(text) { show(el('div', { class: 'men' }, el('p', { text: text }))); }
+function toHalf(s) {
+  return String(s).replace(/[０-９＠．ａ-ｚＡ-Ｚ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/[－−‐‑–—―ー]/g, '-');
+}
+function store(fn) { try { return fn(window.sessionStorage); } catch (e) { return null; } }
+function draftKey() { return 'okw_draft_' + S.k; }
+
+/* ===== 読み込みと通信 ===== */
+function loadScript(src) {
+  return new Promise(function (ok, ng) {
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = ng;
+    document.head.append(s);
+  });
+}
+async function apiOnce(action, payload) {
+  const body = Object.assign({ action: action, idToken: S.liff.getIDToken(), k: S.k }, payload || {});
+  const ctl = new AbortController();
+  const timer = setTimeout(function () { ctl.abort(); }, 120000);
+  try {
+    const r = await fetch(S.tameshi ? S.tameshi.apiUrl : API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctl.signal });
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+/** busy は何も書かれていないので、少し待って2回まで送り直す */
+async function api(action, payload) {
+  let res;
+  for (let i = 0; i < 3; i++) {
+    res = await apiOnce(action, payload);
+    if (!res || res.error !== 'busy') break;
+    await new Promise(function (ok) { setTimeout(ok, 3000 + Math.random() * 3000); });
+  }
+  if (res && res.error === 'unauthorized' && !reloginRecently()) {
+    relogin();
+    const e = new Error('relogin'); e.relogin = true; throw e;
+  }
+  return res;
+}
+function pageUrl() { return location.origin + location.pathname + '?k=' + encodeURIComponent(S.k); }
+function reloginRecently() {
+  return Date.now() - Number(store(function (s) { return s.getItem('okw_relogin_at'); }) || 0) < 120000;
+}
+function relogin() {
+  saveDraft();
+  if (S.sending) store(function (s) { s.setItem('okw_mada_' + S.k, '1'); }); // 開き直した後に「まだ送れていない」と知らせる
+  store(function (s) { s.setItem('okw_relogin_at', String(Date.now())); });
+  // LINE アプリの中では login() が使えないので、LIFF を開き直す（鍵を付けたまま）
+  if (S.liff.isInClient && S.liff.isInClient()) { location.href = 'https://liff.line.me/' + LIFF_ID + '?k=' + encodeURIComponent(S.k); return; }
+  S.liff.login({ redirectUri: pageUrl() });
+}
+
+/* ===== 起動 ===== */
+async function boot() {
+  try {
+    showMsg('読み込み中です');
+    if (IS_LOCAL) {
+      await loadScript('/tameshi.js');
+      S.tameshi = window.TAMESHI;
+      S.liff = S.tameshi.liff;
+    } else {
+      if (!LIFF_ID || !API_URL) { showMsg('設定が終わっていません'); return; }
+      await loadScript(SDK_URL);
+      S.liff = window.liff;
+    }
+    await S.liff.init({ liffId: LIFF_ID });
+    if (!S.liff.isLoggedIn()) { S.liff.login({ redirectUri: location.href }); return; }
+    const fr = await S.liff.getFriendship();
+    if (!fr || !fr.friendFlag) { showNotFriend(); return; }
+    S.k = new URLSearchParams(location.search).get('k') || ''; // init の後で読む
+    const st = await api('open');
+    if (!st || !st.ok) { showMsg((st && st.message) || '読み込みに失敗しました。開き直してください'); return; }
+    if (st.state === 'done') { showDone(st.receiptNo, st.uketa); return; }
+    S.st = st;
+    render();
+  } catch (e) {
+    if (e && e.relogin) return;
+    showMsg('読み込みに失敗しました。開き直してください');
+  }
+}
+function showNotFriend() {
+  show(el('div', { class: 'men' },
+    el('p', { text: 'お申し込みには、公式LINEの友だち追加が必要です。' }),
+    el('a', { class: 'botan shu', href: ADD_FRIEND_URL, text: '友だち追加する' }),
+    el('p', { text: '友だち追加のあと、このページを開き直してください。' })));
+}
+function showDone(receiptNo, uketa, chigau) {
+  S.done = true;
+  show(el('div', { class: 'men' },
+    uketa ? el('h2', { text: 'お申し込みをお受けしました。' })
+      : el('h2', { text: 'お申し込みを受け付けました。内容を確かめて、LINEでお返事します。' }),
+    el('p', { class: 'toi', text: '受付番号：' + receiptNo }),
+    uketa ? null : el('p', { text: '控えをメールでお送りします。' }),
+    chigau && chigau.length ? el('div', { class: 'shirase' }, el('b', { text: '先に届いた内容で受け付けています。次の項目は、変わっていません。直したい時は、LINEでお知らせください。' }),
+      el('ul', {}, chigau.map(function (t) { return el('li', { text: t }); }))) : null));
+}
+
+/* ===== 料金と決まりの表示（中身は受付側から来る） ===== */
+function wakuBox() {
+  return el('div', { class: 'men ooki' }, S.st.waku.map(function (para) {
+    const p = el('p', {});
+    para.forEach(function (line, i) {
+      if (i) p.append(el('br'));
+      line.forEach(function (seg) { p.append(seg.b ? el('strong', { text: seg.t }) : seg.t); });
+    });
+    return p;
+  }));
+}
+function ryoukinBox() {
+  const m = S.st.ryoukin.midashi; // 「金額（〇〇）」のかっこの中と、「〇〇（10%）」のかっこの前を使う
+  const soto = m[1].replace(/^.*（|）$/g, ''), komi = m[2].split('（')[0];
+  return el('section', { class: 'men' }, el('h2', { text: '料金' }), S.st.ryoukin.rows.map(function (r) {
+    return el('div', { class: 'hyou' }, el('h3', { text: r.naiyou }),
+      el('p', { class: 'kin' }, r.zeinuki, el('small', { text: soto })),
+      el('p', { class: 'usui itsu', text: r.itsu }),
+      el('p', { class: 'usui komi', text: komi + ' ' + r.zeikomi }));
+  }));
+}
+function kimariBox() {
+  const k = S.st.kimari;
+  return el('details', { class: 'men' }, el('summary', { text: k.title + '（' + k.han + '）' }),
+    k.sections.map(function (sec) {
+      return el('div', {}, el('h3', { text: sec.h }), sec.blocks.map(function (b) {
+        if (b.t === 'ul') return el('ul', {}, b.items.map(function (i) { return el('li', { class: 'bun', text: i }); }));
+        return el('p', { class: b.t === 'h' ? 'toi' : 'bun', text: b.text });
+      }));
+    }));
+}
+
+/* ===== 画面を組み立てる ===== */
+function render() {
+  const st = S.st;
+  const dan = el('ol', { class: 'dan' }, ['1 条件', '2 入力', '3 確認'].map(function (t) { return el('li', { text: t }); }));
+  S.dan = dan;
+  const mada = store(function (s) { const v = s.getItem('okw_mada_' + S.k); s.removeItem('okw_mada_' + S.k); return v; });
+  S.panes[1] = el('div', {},
+    mada ? el('div', { class: 'shirase aka', role: 'alert', text: 'お申し込みは、まだ送れていません。入力した内容は残っています。もう一度確かめて、最後のボタンを押してください。' }) : null,
+    el('p', { class: 'mise', text: st.mise }),
+    el('h1', { text: 'お申し込みの前にお読みください' }),
+    el('p', { class: 'mokuhyou' }, st.mokuhyou.label + '　', el('strong', { text: st.mokuhyou.text })),
+    ryoukinBox(), wakuBox(), kimariBox(),
+    el('button', { type: 'button', class: 'botan shu', text: '入力へ進む', onclick: function () { go(2); } }),
+    el('p', { class: 'usui naka', text: '申し込まない時は、このまま閉じてください。' }));
+  S.panes[2] = buildForm();
+  S.panes[3] = buildConfirm();
+  show(dan, S.panes[1], S.panes[2], S.panes[3]);
+  fill({ mise: st.mise });
+  restoreDraft();
+  applyVisibility();
+  history.scrollRestoration = 'manual'; // ブラウザが前の位置に戻すと、「直す」で開く所がずれる
+  history.replaceState({ s: 1 }, '');
+  paint(1);
+}
+function buildForm() {
+  const form = el('form', { novalidate: true });
+  S.st.sections.forEach(function (sec) {
+    const box = el('section', { class: 'men', id: 'sec-' + sec.id }, el('h2', { text: sec.title }));
+    sec.fields.forEach(function (f) { box.append(buildField(f)); });
+    if (sec.after) box.append(el('p', { text: sec.after }));
+    form.append(box);
+  });
+  S.errbox = el('div', { class: 'shirase aka', role: 'alert', hidden: true });
+  form.append(S.errbox,
+    el('button', { type: 'submit', class: 'botan shu', text: '確認へ進む' }),
+    el('button', { type: 'button', class: 'botan futsuu', text: '戻る', onclick: function () { history.back(); } }));
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); toConfirm(); });
+  const edited = function (ev) {
+    const w = ev.target.closest('.ran');
+    if (w) w.classList.remove('mazui');
+    applyVisibility();
+    if (!S.errbox.hidden) listErrors(check()); // 埋めた分から、一覧を減らす
+    saveDraft();
+  };
+  form.addEventListener('input', edited);
+  form.addEventListener('change', edited);
+  return form;
+}
+function buildField(f) {
+  const id = 'f-' + f.key;
+  const note = f.note ? el('p', { class: 'usui', text: f.note }) : null;
+  let wrap;
+  if (f.type === 'radio') {
+    const inputs = f.options.map(function (o) { return el('input', { type: 'radio', name: f.key, value: o }); });
+    wrap = el('fieldset', { class: 'ran' }, el('legend', { text: f.label }), note,
+      inputs.map(function (i) { return el('label', { class: 'erabi' }, i, el('span', { text: i.value })); }));
+    S.refs[f.key] = inputs;
+  } else if (f.type === 'check') {
+    const input = el('input', { type: 'checkbox', name: f.key, value: 'はい' });
+    wrap = el('div', { class: 'ran' }, el('label', { class: 'erabi' }, input, el('span', { text: f.label })), note);
+    S.refs[f.key] = [input];
+  } else {
+    let input;
+    if (f.type === 'select') input = el('select', { id: id }, el('option', { value: '', text: '選択してください' }), f.options.map(function (o) { return el('option', { value: o, text: o }); }));
+    else if (f.type === 'area') input = el('textarea', { id: id });
+    else input = el('input', { id: id, type: f.type === 'tel' ? 'tel' : f.type === 'email' ? 'email' : 'text', inputmode: f.type === 'zip' ? 'numeric' : null });
+    S.refs[f.key] = input;
+    wrap = el('div', { class: 'ran' }, el('label', { for: id, text: f.label }), note,
+      f.type === 'zip' ? el('div', { class: 'yuubin' }, input, el('button', { type: 'button', class: 'botan futsuu', text: '住所を検索', onclick: searchZip })) : input);
+  }
+  S.wraps[f.key] = wrap;
+  return wrap;
+}
+function fields() { return [].concat.apply([], S.st.sections.map(function (s) { return s.fields; })); }
+function getValue(f) {
+  const r = S.refs[f.key];
+  if (Array.isArray(r)) { const on = r.filter(function (i) { return i.checked; })[0]; return on ? on.value : ''; }
+  let v = r.value.trim();
+  if (f.type === 'zip' || f.type === 'tel' || f.type === 'email') v = toHalf(v);
+  return v;
+}
+function fill(data) {
+  fields().forEach(function (f) {
+    if (typeof data[f.key] !== 'string') return;
+    const r = S.refs[f.key];
+    if (Array.isArray(r)) r.forEach(function (i) { i.checked = i.value === data[f.key]; });
+    else r.value = data[f.key];
+  });
+}
+/** 出し分けを合わせて、送る値を返す。出さない欄は空。 */
+function applyVisibility() {
+  const out = {};
+  fields().forEach(function (f) {
+    const on = !f.when || out[f.when.key] === f.when.eq;
+    S.wraps[f.key].hidden = !on;
+    out[f.key] = on ? getValue(f) : '';
+  });
+  return out;
+}
+function check() {
+  const data = applyVisibility();
+  const errs = [];
+  fields().forEach(function (f) {
+    if (S.wraps[f.key].hidden) return;
+    const v = data[f.key];
+    let msg = '';
+    if (!v) { if (f.req) msg = f.type === 'check' ? 'に印を付けてください。' : (f.type === 'radio' || f.type === 'select') ? 'を選択してください。' : 'を入力してください。'; }
+    else if (v.length > 2000) msg = 'は2000字以内でご記入ください。';
+    else if ((f.type === 'zip' && !/^[0-9]{3}-?[0-9]{4}$/.test(v)) || (f.type === 'tel' && !/^[0-9][0-9-]{8,12}$/.test(v)) ||
+      (f.type === 'email' && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(v))) msg = 'の形式をご確認ください。';
+    if (msg) errs.push({ field: f.key, message: f.label + msg });
+  });
+  return errs;
+}
+function listErrors(errs) {
+  S.errbox.hidden = !errs.length;
+  S.errbox.replaceChildren(el('b', { text: '次の項目をご確認ください' }), el('ul', {}, errs.map(function (e) { return el('li', { text: e.message }); })));
+}
+function showErrors(errs) {
+  Object.keys(S.wraps).forEach(function (k) { S.wraps[k].classList.remove('mazui'); });
+  S.errbox.hidden = !errs.length;
+  if (!errs.length) return;
+  listErrors(errs);
+  let first = null;
+  fields().forEach(function (f) {
+    if (!errs.some(function (e) { return e.field === f.key; })) return;
+    S.wraps[f.key].classList.add('mazui');
+    first = first || S.wraps[f.key];
+  });
+  if (first) {
+    first.scrollIntoView({ block: 'center' });
+    const input = first.querySelector('input,select,textarea');
+    if (input) input.focus({ preventScroll: true });
+  }
+}
+function toConfirm() {
+  const errs = check();
+  showErrors(errs);
+  if (!errs.length) go(3);
+}
+
+/* ===== 確認と送信 ===== */
+function buildConfirm() {
+  const st = S.st;
+  S.summary = el('div', {});
+  S.boxes = st.consents.map(function (c) {
+    const input = el('input', { type: 'checkbox' });
+    const label = el('label', { class: c.last ? 'erabi ooki' : 'erabi' }, input, el('span', { text: c.text }));
+    input.addEventListener('change', function () { label.classList.remove('mazui'); });
+    return { c: c, input: input, label: label };
+  });
+  const before = S.boxes.filter(function (b) { return !b.c.last; }).map(function (b) { return b.label; });
+  const last = S.boxes.filter(function (b) { return b.c.last; }).map(function (b) { return b.label; });
+  S.sendErr = el('div', { class: 'shirase aka', role: 'alert', hidden: true });
+  S.sendBtn = el('button', { type: 'button', class: 'botan shu', text: '同意して申し込む', onclick: send });
+  S.backBtn = el('button', { type: 'button', class: 'botan futsuu', text: '戻る', onclick: function () { history.back(); } });
+  return el('div', {},
+    S.summary, ryoukinBox(), kimariBox(),
+    st.privacyUrl && /^https?:\/\//.test(st.privacyUrl) ? el('p', {}, el('a', { href: st.privacyUrl, target: '_blank', rel: 'noopener', text: 'プライバシーポリシー' })) : null,
+    el('div', {}, before),
+    wakuBox(), el('div', {}, last),
+    S.sendErr, S.sendBtn, S.backBtn);
+}
+function paintConfirm() {
+  const data = applyVisibility();
+  S.summary.replaceChildren.apply(S.summary, S.st.sections.map(function (sec) {
+    return el('div', { class: 'men' },
+      el('div', { class: 'ue-gyou' }, el('h2', { text: sec.title }),
+        el('button', { type: 'button', class: 'botan moji', text: '直す', onclick: function () { S.anchor = 'sec-' + sec.id; history.back(); } })),
+      el('dl', {}, sec.fields.filter(function (f) { return data[f.key] !== ''; }).map(function (f) {
+        return [el('dt', { text: f.label }), el('dd', { text: data[f.key] })];
+      }).reduce(function (a, b) { return a.concat(b); }, [])));
+  }));
+  S.boxes.forEach(function (b) {
+    const on = !b.c.when || data[b.c.when.key] === b.c.when.eq;
+    b.label.hidden = !on;
+    if (!on) b.input.checked = false;
+  });
+}
+function sayError(text, list) {
+  S.sendErr.hidden = false;
+  S.sendErr.replaceChildren(el('p', { text: text }), list ? el('ul', {}, list.map(function (t) { return el('li', { text: t }); })) : '');
+}
+async function send() {
+  if (S.sending) return;
+  S.sendErr.hidden = true;
+  const missing = S.boxes.filter(function (b) { return !b.label.hidden && !b.input.checked; });
+  if (missing.length) {
+    missing.forEach(function (b) { b.label.classList.add('mazui'); });
+    sayError('次の項目をご確認ください', missing.map(function (b) { return b.c.text; }));
+    missing[0].label.scrollIntoView({ block: 'center' });
+    return;
+  }
+  const data = applyVisibility();
+  S.sending = true; S.sendBtn.disabled = true; S.backBtn.disabled = true; S.sendBtn.textContent = '送信中です（30秒ほどかかります）';
+  try {
+    const res = await api('submit', {
+      han: S.st.han, ryoukinId: S.st.ryoukinId, data: data,
+      consents: S.boxes.filter(function (b) { return !b.label.hidden && b.input.checked; }).map(function (b) { return b.c.text; })
+    });
+    if (res.ok) {
+      store(function (s) { s.removeItem(draftKey()); });
+      showDone(res.receiptNo, false, res.chigau);
+      return;
+    }
+    if (res.error === 'invalid' && res.fields) {
+      const form = res.fields.filter(function (x) { return S.wraps[x.field]; });
+      if (form.length) { showErrors(form); history.back(); }
+      else sayError(res.message, res.fields.map(function (x) { return x.message; }));
+    } else if (['badLink', 'expired', 'used', 'notReady'].indexOf(res.error) >= 0) { S.done = true; showMsg(res.message); }
+    else sayError(res.message);
+  } catch (e) {
+    if (e && e.relogin) return;
+    sayError('送れたか確かめられませんでした。もう一度押してください。二重の申し込みにはなりません。');
+  } finally {
+    S.sending = false; S.sendBtn.disabled = false; S.backBtn.disabled = false; S.sendBtn.textContent = '同意して申し込む';
+  }
+}
+
+/* ===== 画面の行き来 ===== */
+function paint(n) {
+  if (n === 3 && check().length) n = 2;
+  S.step = n;
+  if (n === 3) paintConfirm();
+  [1, 2, 3].forEach(function (i) {
+    S.panes[i].hidden = i !== n;
+    if (i === n) S.dan.children[i - 1].setAttribute('aria-current', 'step');
+    else S.dan.children[i - 1].removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+  const to = S.anchor && document.getElementById(S.anchor);
+  if (n === 2 && to) { to.scrollIntoView(); S.anchor = ''; }
+  const bad = n === 2 && !S.errbox.hidden && view.querySelector('.ran.mazui');
+  if (bad) bad.scrollIntoView({ block: 'center' });
+}
+function go(n) { history.pushState({ s: n }, ''); paint(n); }
+window.addEventListener('popstate', function (ev) {
+  if (S.done || !S.st) return;
+  if (S.sending) { history.pushState({ s: 3 }, ''); return; } // 送っている間は動かさない（失敗の知らせを見落とさないように）
+  paint((ev.state && ev.state.s) || 1);
+});
+
+/* ===== 入力の途中を残す（鍵ごと。印は残さない） ===== */
+function saveDraft() {
+  if (!S.st) return;
+  const data = {};
+  fields().forEach(function (f) { if (f.type !== 'check') data[f.key] = getValue(f); }); // 印は残さない
+  store(function (s) { s.setItem(draftKey(), JSON.stringify(data)); });
+}
+function restoreDraft() {
+  const raw = store(function (s) { return s.getItem(draftKey()); });
+  if (!raw) return;
+  try { fill(JSON.parse(raw)); } catch (e) { store(function (s) { s.removeItem(draftKey()); }); }
+}
+
+/* ===== 郵便番号 ===== */
+async function searchZip() {
+  const wrap = S.wraps.zip;
+  const old = wrap.querySelector('.ayamari');
+  if (old) old.remove();
+  const say = function (t) { wrap.append(el('p', { class: 'ayamari', text: t })); };
+  const zip = toHalf(S.refs.zip.value).trim();
+  if (!/^[0-9]{3}-?[0-9]{4}$/.test(zip)) { say('郵便番号を半角数字で入力してください。'); return; }
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(function () { ctl.abort(); }, 8000);
+    let j;
+    try {
+      const base = S.tameshi ? S.tameshi.zipUrl : 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';
+      const res = await fetch(base + zip.replace('-', ''), { signal: ctl.signal });
+      j = await res.json();
+    } finally { clearTimeout(timer); }
+    if (!j.results || !j.results[0]) { say('住所が見つかりませんでした。'); return; }
+    const r = j.results[0];
+    const kaita = S.refs.machi.value.trim(); // 書いた番地は消さない
+    fill({ ken: r.address1, shi: r.address2 });
+    if (!kaita || kaita === S.machi) { fill({ machi: r.address3 }); S.machi = r.address3; }
+    ['ken', 'shi', 'machi'].forEach(function (k) { S.wraps[k].classList.remove('mazui'); });
+    saveDraft();
+  } catch (e) { say('住所の検索に失敗しました。'); }
+}
+
+boot();
+})();
+</script>
+</body>
+</html>
