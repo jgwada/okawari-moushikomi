@@ -207,10 +207,10 @@ function showDone(receiptNo, uketa, chigau) {
   S.done = true;
   show(el('div', { class: 'men' },
     uketa ? el('h2', { text: 'お申し込みをお受けしました。' })
-      : el('h2', { text: 'お申し込みを受け付けました。内容を確かめて、LINEでお返事します。' }),
+      : el('h2', { text: 'お申し込みを受け付けました。内容を確認のうえ、LINEでご連絡いたします。' }),
     el('p', { class: 'toi', text: '受付番号：' + receiptNo }),
     uketa ? null : el('p', { text: '控えをメールでお送りします。' }),
-    chigau && chigau.length ? el('div', { class: 'shirase' }, el('b', { text: '先に届いた内容で受け付けています。次の項目は、変わっていません。直したい時は、LINEでお知らせください。' }),
+    chigau && chigau.length ? el('div', { class: 'shirase' }, el('b', { text: '先に受信した内容で受け付けております。次の項目は、変更されていません。変更をご希望の場合は、LINEでご連絡ください。' }),
       el('ul', {}, chigau.map(function (t) { return el('li', { text: t }); }))) : null));
 }
 
@@ -253,13 +253,13 @@ function render() {
   S.dan = dan;
   const mada = store(function (s) { const v = s.getItem('okw_mada_' + S.k); s.removeItem('okw_mada_' + S.k); return v; });
   S.panes[1] = el('div', {},
-    mada ? el('div', { class: 'shirase aka', role: 'alert', text: 'お申し込みは、まだ送れていません。入力した内容は残っています。もう一度確かめて、最後のボタンを押してください。' }) : null,
+    mada ? el('div', { class: 'shirase aka', role: 'alert', text: 'お申し込みは、まだ送信されていません。入力した内容は残っています。もう一度ご確認のうえ、最後のボタンを押してください。' }) : null,
     el('p', { class: 'mise', text: st.mise }),
     el('h1', { text: 'お申し込みの前にお読みください' }),
     el('p', { class: 'mokuhyou' }, st.mokuhyou.label + '　', el('strong', { text: st.mokuhyou.text })),
     ryoukinBox(), wakuBox(), kimariBox(),
     el('button', { type: 'button', class: 'botan shu', text: '入力へ進む', onclick: function () { go(2); } }),
-    el('p', { class: 'usui naka', text: '申し込まない時は、このまま閉じてください。' }));
+    el('p', { class: 'usui naka', text: 'お申し込みにならない場合は、閉じてください。' }));
   S.panes[2] = buildForm();
   S.panes[3] = buildConfirm();
   show(dan, S.panes[1], S.panes[2], S.panes[3]);
@@ -414,7 +414,7 @@ function paintConfirm() {
   S.summary.replaceChildren.apply(S.summary, S.st.sections.map(function (sec) {
     return el('div', { class: 'men' },
       el('div', { class: 'ue-gyou' }, el('h2', { text: sec.title }),
-        el('button', { type: 'button', class: 'botan moji', text: '直す', onclick: function () { S.anchor = 'sec-' + sec.id; history.back(); } })),
+        el('button', { type: 'button', class: 'botan moji', text: '修正する', onclick: function () { S.anchor = 'sec-' + sec.id; history.back(); } })),
       el('dl', {}, sec.fields.filter(function (f) { return data[f.key] !== ''; }).map(function (f) {
         return [el('dt', { text: f.label }), el('dd', { text: data[f.key] })];
       }).reduce(function (a, b) { return a.concat(b); }, [])));
@@ -459,7 +459,7 @@ async function send() {
     else sayError(res.message);
   } catch (e) {
     if (e && e.relogin) return;
-    sayError('送れたか確かめられませんでした。もう一度押してください。二重の申し込みにはなりません。');
+    sayError('送信の完了を確認できませんでした。もう一度押してください。二重のお申し込みにはなりません。');
   } finally {
     S.sending = false; S.sendBtn.disabled = false; S.backBtn.disabled = false; S.sendBtn.textContent = '同意して申し込む';
   }
